@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart - SolarShop</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <a href="../index.html"><i class="fas fa-solar-panel"></i> SolarShop</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="cart-page">
+        <h1>Your Shopping Cart</h1>
+        <div class="cart-container">
+            <div class="cart-items" id="cart-items">
+                <!-- Cart items injected here -->
+                <p>Your cart is empty.</p>
+            </div>
+            <div class="cart-summary">
+                <h3>Order Summary</h3>
+                <div class="summary-line">
+                    <span>Subtotal</span>
+                    <span id="subtotal">₹ 0</span>
+                </div>
+                <div class="summary-line">
+                    <span>GST (12%)</span>
+                    <span id="gst">₹ 0</span>
+                </div>
+                <hr>
+                <div class="summary-line total">
+                    <span>Total</span>
+                    <span id="total">₹ 0</span>
+                </div>
+                <button class="btn btn-primary checkout-btn" onclick="alert('Proceeding to Checkout...')">Proceed to
+                    Checkout</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const container = document.getElementById('cart-items');
+
+            if (cart.length === 0) return;
+
+            container.innerHTML = 'Loading cart items...';
+
+            let html = '';
+            let subtotal = 0;
+
+            // In a real app, we'd fetch all product info in one go or store details in cart.
+            // Fetching individually for simplicity now.
+            for (let item of cart) {
+                try {
+                    const res = await fetch(`http://localhost:5000/api/products/${item.product}`);
+                    const product = await res.json();
+
+                    const itemTotal = product.price * item.qty;
+                    subtotal += itemTotal;
+
+                    html += `
+                        <div class="cart-item">
+                            <img src="${product.image}" alt="${product.name}">
+                            <div class="item-info">
+                                <h3>${product.name}</h3>
+                                <p class="price">₹ ${product.price}</p>
+                            </div>
+                            <div class="item-qty">
+                                <input type="number" value="${item.qty}" min="1" onchange="updateQty('${product._id}', this.value)">
+                            </div>
+                            <div class="item-total">
+                                ₹ ${itemTotal.toLocaleString()}
+                            </div>
+                            <button class="remove-btn" onclick="removeItem('${product._id}')"><i class="fas fa-trash"></i></button>
+                        </div>
+                    `;
+                } catch (e) { console.error(e) }
+            }
+
+            container.innerHTML = html;
+
+            const gst = subtotal * 0.12;
+            document.getElementById('subtotal').innerText = '₹ ' + subtotal.toLocaleString();
+            document.getElementById('gst').innerText = '₹ ' + gst.toLocaleString();
+            document.getElementById('total').innerText = '₹ ' + (subtotal + gst).toLocaleString();
+        });
+
+        // Hacked together qty update/remove for demo
+        window.removeItem = (id) => {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            cart = cart.filter(x => x.product !== id);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            location.reload();
+        };
+    </script>
+    <style>
+        .cart-page {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .cart-container {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .cart-items {
+            flex: 2;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            background: #fff;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            gap: 1rem;
+        }
+
+        .cart-item img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+        .item-info {
+            flex: 1;
+        }
+
+        .cart-summary {
+            flex: 1;
+            background: #fff;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            height: fit-content;
+        }
+
+        .summary-line {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .total {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-top: 1rem;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            margin-top: 1.5rem;
+        }
+
+        .remove-btn {
+            background: none;
+            border: none;
+            color: #e74c3c;
+            cursor: pointer;
+        }
+
+        @media (max-width: 768px) {
+            .cart-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</body>
+
+</html>

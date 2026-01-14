@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - SolarShop</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <a href="../index.html"><i class="fas fa-solar-panel"></i> SolarShop</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="cart.html"><i class="fas fa-shopping-cart"></i> <span class="cart-count">0</span></a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="product-page">
+        <div class="product-container">
+            <div class="product-image">
+                <img id="p-image" src="" alt="Product Image">
+            </div>
+            <div class="product-details">
+                <h1 id="p-name">Product Name</h1>
+                <p id="p-brand" class="brand">Brand</p>
+                <div class="rating">
+                    <i class="fas fa-star"></i> <span id="p-rating">4.5</span>
+                </div>
+                <h2 class="price" id="p-price">₹ 0</h2>
+                <p class="desc" id="p-desc">Description goes here.</p>
+
+                <div class="specs">
+                    <h3>Specifications</h3>
+                    <ul>
+                        <li><strong>Wattage:</strong> <span id="p-wattage">---</span> W</li>
+                        <li><strong>Efficiency:</strong> <span id="p-eff">---</span></li>
+                        <li><strong>Warranty:</strong> <span id="p-warranty">---</span></li>
+                    </ul>
+                </div>
+
+                <div class="actions">
+                    <input type="number" id="qty" value="1" min="1" max="10">
+                    <button class="btn btn-primary" id="add-btn">Add to Cart</button>
+                    <button class="btn btn-secondary">Get Installation Quote</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            const id = urlParams.get('id');
+
+            if (!id) {
+                // Mock data if no ID (for design check)
+            }
+
+            try {
+                const res = await fetch(`http://localhost:5000/api/products/${id}`);
+                const product = await res.json();
+
+                if (product.name) {
+                    document.getElementById('p-image').src = product.image;
+                    document.getElementById('p-name').innerText = product.name;
+                    document.getElementById('p-brand').innerText = product.brand;
+                    document.getElementById('p-price').innerText = '₹ ' + product.price.toLocaleString();
+                    document.getElementById('p-desc').innerText = product.description;
+                    document.getElementById('p-wattage').innerText = product.wattage || '-';
+                    document.getElementById('p-eff').innerText = product.efficiency || '-';
+                    document.getElementById('p-warranty').innerText = product.warranty || '-';
+
+                    document.getElementById('add-btn').onclick = () => addToCart(product._id);
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        });
+    </script>
+    <style>
+        .product-page {
+            padding: 4rem 2rem;
+        }
+
+        .product-container {
+            display: flex;
+            gap: 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .product-image {
+            flex: 1;
+        }
+
+        .product-image img {
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        .product-details {
+            flex: 1;
+        }
+
+        .product-details h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .brand {
+            color: #777;
+            margin-bottom: 1rem;
+        }
+
+        .price {
+            color: var(--primary-dark);
+            font-size: 2rem;
+            margin: 1rem 0;
+        }
+
+        .specs {
+            margin: 2rem 0;
+            background: var(--light-bg);
+            padding: 1rem;
+            border-radius: 5px;
+        }
+
+        .specs ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .actions input {
+            width: 60px;
+            padding: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        @media (max-width: 768px) {
+            .product-container {
+                flex-direction: column;
+            }
+        }
+    </style>
+</body>
+
+</html>

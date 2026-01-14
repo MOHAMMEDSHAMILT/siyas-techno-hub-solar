@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar Calculator - SolarShop</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <a href="../index.html"><i class="fas fa-solar-panel"></i> SolarShop</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="calculator.html" class="active">Solar Calculator</a></li>
+                <li><a href="services.html">Services</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="cart.html"><i class="fas fa-shopping-cart"></i></a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="calculator-page">
+        <section class="calc-container">
+            <h1>Solar Savings Calculator</h1>
+            <p>Estimate your potential savings and system size.</p>
+
+            <form id="calc-form">
+                <div class="form-group">
+                    <label>Average Monthly Bill (₹)</label>
+                    <input type="number" id="bill" placeholder="e.g. 2500" required>
+                </div>
+                <div class="form-group">
+                    <label>Roof Area (sq. ft.)</label>
+                    <input type="number" id="roof" placeholder="e.g. 500" required>
+                </div>
+                <div class="form-group">
+                    <label>State</label>
+                    <select id="state">
+                        <option value="high">Rajasthan (High Sun)</option>
+                        <option value="med">Maharashtra (Med Sun)</option>
+                        <option value="low">Himachal Pradesh (Low Sun)</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Calculate</button>
+            </form>
+
+            <div id="results" class="results-box" style="display:none;">
+                <h3>Your Estimate</h3>
+                <div class="result-item">
+                    <span>Recommended System Size:</span>
+                    <strong id="sys-size">3 kW</strong>
+                </div>
+                <div class="result-item">
+                    <span>Annual Savings:</span>
+                    <strong id="savings">₹ 36,000</strong>
+                </div>
+                <div class="result-item">
+                    <span>Panel Area Required:</span>
+                    <strong id="area-req">300 sq. ft.</strong>
+                </div>
+                <div class="result-item">
+                    <span>ROI Period:</span>
+                    <strong id="roi">3.5 Years</strong>
+                </div>
+                <button class="btn btn-secondary" onclick="location.href='shop.html'">View Recommended Products</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="../js/app.js"></script>
+    <script>
+        document.getElementById('calc-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const bill = Number(document.getElementById('bill').value);
+            const roof = Number(document.getElementById('roof').value);
+            const state = document.getElementById('state').value;
+
+            // Simple Logic
+            // 1 kW generates ~4 units/day => 120 units/month.
+            // Avg Bill / 8 (Rate per unit) = Units needed.
+            const ratePerUnit = 8;
+            const unitsNeeded = bill / ratePerUnit;
+            const kwNeeded = unitsNeeded / 120;
+
+            // Adjust for state
+            let factor = 1;
+            if (state === 'high') factor = 1.2;
+            if (state === 'low') factor = 0.8;
+
+            const realKw = kwNeeded / factor;
+            const systemSize = Math.ceil(realKw * 10) / 10; // Round to 1 decimal
+
+            const annualSavings = bill * 12 * 0.9; // 90% savings
+            const areaRequired = systemSize * 100; // ~100 sqft per kW
+
+            if (areaRequired > roof) {
+                alert('Warning: Your roof area might be too small for the required system size.');
+            }
+
+            document.getElementById('sys-size').innerText = systemSize + ' kW';
+            document.getElementById('savings').innerText = '₹ ' + Math.round(annualSavings).toLocaleString();
+            document.getElementById('area-req').innerText = Math.round(areaRequired) + ' sq. ft.';
+            document.getElementById('roi').innerText = ((systemSize * 50000) / annualSavings).toFixed(1) + ' Years'; // ~50k/kW cost
+
+            document.getElementById('results').style.display = 'block';
+        });
+    </script>
+    <style>
+        .calculator-page {
+            padding: 4rem 2rem;
+            min-height: 80vh;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+        }
+
+        .calc-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .calc-container h1 {
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .results-box {
+            margin-top: 2rem;
+            padding: 2rem;
+            background: #f0fff4;
+            border: 2px solid var(--primary-color);
+            border-radius: 10px;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+    </style>
+</body>
+
+</html>

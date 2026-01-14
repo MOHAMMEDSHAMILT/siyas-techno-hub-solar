@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Services - SolarShop</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">
+                <a href="../index.html"><i class="fas fa-solar-panel"></i> SolarShop</a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="calculator.html">Solar Calculator</a></li>
+                <li><a href="services.html" class="active">Services</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="services-page">
+        <section class="service-hero">
+            <h1>Our Expert Services</h1>
+            <p>End-to-end solar solutions for your home and business.</p>
+        </section>
+
+        <section class="service-list">
+            <div class="service-card">
+                <i class="fas fa-tools"></i>
+                <h2>Installation</h2>
+                <p>Professional installation by certified engineers with 25-year structural warranty.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-broom"></i>
+                <h2>Maintenance & Cleaning</h2>
+                <p>Regular cleaning and checkups to ensure maximum generation efficiency.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-file-invoice-dollar"></i>
+                <h2>Subsidy Assistance</h2>
+                <p>We handle all government paperwork to get your subsidy approved fast.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-sync-alt"></i>
+                <h2>AMC Plans</h2>
+                <p>Annual Maintenance Contracts starting at just ₹499/month.</p>
+            </div>
+        </section>
+
+        <section class="contact-cta">
+            <h2>Need a Custom Solution?</h2>
+            <button class="btn btn-primary" onclick="alert('Contact form coming soon!')">Contact Us</button>
+        </section>
+    </main>
+
+    <footer style="margin-top: 4rem;">
+        <p>&copy; 2026 SolarShop India.</p>
+    </footer>
+
+    <style>
+        .services-page {
+            text-align: center;
+        }
+
+        .service-hero {
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, #e0ffe6 0%, #ffffff 100%);
+            margin-bottom: 3rem;
+        }
+
+        .service-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            padding: 0 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            padding: 2.5rem;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-card i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card h2 {
+            margin-bottom: 1rem;
+        }
+
+        .contact-cta {
+            margin: 4rem 0;
+            padding: 2rem;
+            background: var(--dark-bg);
+            color: var(--white);
+        }
+
+        .contact-cta h2 {
+            margin-bottom: 1.5rem;
+        }
+    </style>
+</body>
+
+</html>
